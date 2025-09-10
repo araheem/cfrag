@@ -1,0 +1,82 @@
+# 🧠 RAG -  AI Chat & Document Processing Platform
+
+## Overview
+
+This project is a ColdFusion-based RAG (Retrieval-Augmented Generation) system that allows users to upload documents, extract content into chunks, and interact with an OpenAI-powered chatbot for intelligent responses using the stored knowledge.
+
+## 🔧 Tech Stack
+
+- **Backend**: Adobe ColdFusion / Lucee
+- **Frontend**: HTML + JavaScript (vanilla)
+- **Database**: PostgreSQL with `pgvector` for embedding similarity search
+- **AI Integration**: OpenAI API (for embeddings and responses)
+- **Libraries**: Jsoup (for content scraping)
+
+## 📁 Directory Structure
+
+| File                     | Purpose                                                                 |
+|--------------------------|-------------------------------------------------------------------------|
+| `index.cfm`              | Entry point with UI for chat interface                                  |
+| `chat.js`                | Handles chat UI and async messaging                                     |
+| `dashboard.cfm`          | Backend dashboard view                                                  |
+| `upload.cfm`             | File upload interface                                                   |
+| `process_upload.cfm`     | Extracts, chunks, and stores content embeddings in the database         |
+| `scrape_import.cfm`      | Handles external webpage scraping and embedding ingestion               |
+| `rag.cfm`                | Core RAG engine for answering queries using embedding similarity search |
+| `export_chunks.cfm`      | Allows export of chunked data                                           |
+| `schema.sql`             | PostgreSQL schema including `pgvector`-enabled table                    |
+| `Application.cfc`        | ColdFusion application lifecycle manager                                |
+
+## 🧠 How It Works
+
+1. **Upload Files**  
+   Users can upload documents (e.g., PDF, HTML). These are chunked and embedded using OpenAI.
+
+2. **Embedding Storage**  
+   Each chunk's vector is stored in the `rag_chunks` table with pgvector support.
+
+3. **RAG Chat**  
+   A user types a question. The closest chunks are fetched via vector similarity and passed to OpenAI for context-aware response generation.
+
+4. **Scraping Option**  
+   External URLs can be scraped using Jsoup and imported for AI chat usage.
+
+## 🛠 Setup Instructions
+
+1. **Database**
+   - Run `schema.sql` to create tables:
+     ```sql
+     CREATE EXTENSION vector;
+     ```
+   - Ensure `pgvector` is installed.
+   - On Windows (PostgreSQL), you can use precompiled binaries for `pgvector`: [pgvector_pgsql_windows](https://github.com/andreiramani/pgvector_pgsql_windows). Follow the archive's readme to copy files into your PostgreSQL `share/extension` folder and then run `CREATE EXTENSION vector;`.
+
+2. **ColdFusion Configuration**
+   - Define datasource for PostgreSQL.
+   - Place your OpenAI API key securely in `Application.cfc` or environment.
+
+3. **Web Root**
+   - Place all `.cfm`, `.cfc`, and `chat.js` files in the appropriate web directory.
+
+4. **Frontend**
+   - Visit `index.cfm` to access chat UI.
+   - `chat.js` will send messages to `rag.cfm`.
+
+## 📦 Database Schema
+
+**`uploaded_files` Table**  
+Tracks uploaded documents.
+
+**`rag_chunks` Table**  
+Stores embedded chunks with OpenAI-generated vectors. Indexed via `pgvector`.
+
+## 🧪 Testing
+
+- Upload a sample PDF or HTML through `upload.cfm`.
+- Ask a question on `index.cfm`.
+- Scrape any external URL from `scrape_import.cfm`.
+
+## 📬 Support
+
+For issues or feature requests, please contact me raheem@creationnext.com
+
